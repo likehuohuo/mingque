@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>下载 — MingQue</title>
+<meta name="description" content="下载 MingQue Office 与 MingQue Vault。个人版免费，Pro 版按席位一次性买断。按需选择版本。">
+<meta name="theme-color" content="#0a0b0f">
+
+<!-- ═══ 缓存控制：改完代码，访客永远拿到最新页面 ═══ -->
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<!-- 构建标识：每次改动后改一下这里（006 → 007），已打开旧页面的访客会自动刷新 -->
+<meta name="build-id" content="2026-12-15-006">
+
+<script>document.documentElement.className += ' js';</script>
+
+<style>
+:root{
+  --bg:#0a0b0f;
+  --panel:#0e1015;
+  --fg:#e9ecf2;
+  --muted:#98a1b2;
+  --dim:#6d7686;
+  --line:rgba(255,255,255,.075);
+  --line-2:rgba(255,255,255,.045);
+  --accent:#5b74f0;
+  --accent-2:#6f85f6;
+  --ok:#3ecf9a;
+  --r:14px;
+  --max:1080px;
+  --ease:cubic-bezier(.22,.68,.24,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{
+  margin:0;background:var(--bg);color:var(--fg);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Roboto,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;line-height:1.65;overflow-x:hidden;
+  animation:pageIn .4s ease-out both;
+}
+@keyframes pageIn{from{opacity:0}to{opacity:1}}
+::selection{background:rgba(91,116,240,.32)}
+a{color:inherit}
+img,svg{display:block}
+
+.topglow{
+  position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:1000px;height:420px;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse 50% 50% at 50% 0%,rgba(91,116,240,.1),transparent 70%);
+}
+
+/* 导航 */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;border-bottom:1px solid transparent;transition:background .3s,border-color .3s}
+.nav.stuck{background:rgba(10,11,15,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:var(--line)}
+.nav-in{max-width:var(--max);margin:0 auto;height:66px;padding:0 24px;display:flex;align-items:center;gap:28px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:650;font-size:15px;letter-spacing:-.01em;margin-right:auto}
+.logo .mark{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;font-size:12.5px;font-weight:700;color:#fff;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16)}
+.nav-links{display:flex;align-items:center;gap:4px}
+.nav-links a{text-decoration:none;color:var(--muted);font-size:14px;padding:7px 11px;border-radius:8px;transition:color .2s,background .2s}
+.nav-links a:hover{color:var(--fg);background:rgba(255,255,255,.05)}
+.nav-links a.on{color:var(--fg)}
+@media (max-width:700px){.nav-links{display:none}}
+
+/* 按钮 */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  height:38px;padding:0 16px;border-radius:9px;border:1px solid transparent;
+  font-size:13.5px;font-weight:600;text-decoration:none;cursor:pointer;white-space:nowrap;
+  transition:background .2s,border-color .2s,transform .2s,box-shadow .2s;
+  -webkit-tap-highlight-color:transparent;
+}
+.btn:focus-visible{outline:2px solid var(--accent-2);outline-offset:2px}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent-2)}
+.btn.ghost{border-color:var(--line);color:var(--fg);background:rgba(255,255,255,.02)}
+.btn.ghost:hover{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.16)}
+.btn.sm{height:34px;padding:0 13px;font-size:13px;border-radius:8px}
+
+/* 版式 */
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px;position:relative;z-index:1}
+section{position:relative;z-index:1}
+.label{display:block;font-size:11.5px;letter-spacing:.1em;color:var(--dim);text-transform:uppercase;font-weight:600}
+.js .reveal{opacity:0;transform:translateY(10px);transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:var(--d,0s)}
+.js .reveal.in{opacity:1;transform:none}
+
+/* 页头 */
+.dl-head{padding:132px 0 46px}
+.dl-head h1{font-size:clamp(28px,4vw,40px);line-height:1.2;letter-spacing:-.03em;font-weight:700;margin:12px 0 14px}
+.dl-head p{color:var(--muted);font-size:15.5px;margin:0;max-width:640px}
+
+/* 菜单式列表 */
+.menu{padding-bottom:34px}
+.group{
+  border:1px solid var(--line);border-radius:var(--r);background:var(--panel);
+  overflow:hidden;margin-bottom:18px;
+}
+.group-head{
+  display:flex;align-items:center;gap:12px;
+  padding:16px 22px;border-bottom:1px solid var(--line);
+  background:rgba(255,255,255,.022);
+}
+.group-head .ico{
+  width:30px;height:30px;border-radius:8px;display:grid;place-items:center;flex:none;
+  border:1px solid var(--line);background:rgba(255,255,255,.04);color:#c8cee0;
+}
+.group-head h2{font-size:15px;font-weight:650;margin:0;letter-spacing:-.01em}
+.group-head .tagline{font-size:12px;color:var(--dim);margin-left:2px}
+.group-head .go{
+  margin-left:auto;font-size:12.5px;color:var(--dim);text-decoration:none;transition:color .2s
+}
+.group-head .go:hover{color:var(--fg)}
+
+.ver{
+  display:grid;grid-template-columns:1fr 150px 168px auto;gap:18px;align-items:center;
+  padding:17px 22px;border-bottom:1px solid var(--line-2);transition:background .2s;
+}
+.ver:last-child{border-bottom:0}
+.ver:hover{background:rgba(255,255,255,.017)}
+.ver .n{font-size:14.5px;font-weight:600;letter-spacing:-.005em}
+.ver .n small{display:block;font-weight:400;font-size:12.5px;color:var(--dim);margin-top:3px;letter-spacing:0}
+.ver .price{font-size:13px;color:var(--dim);line-height:1.5}
+.ver .price b{display:block;font-size:14px;font-weight:600;color:var(--fg)}
+.ver .price b.free{color:var(--ok)}
+.ver .file{font-size:12px;color:var(--dim);line-height:1.6}
+.ver .act{display:flex;gap:8px;justify-content:flex-end}
+@media (max-width:860px){
+  .ver{grid-template-columns:1fr auto;gap:12px 16px;padding:16px 18px}
+  .ver .price{grid-column:1;grid-row:2}
+  .ver .file{grid-column:1;grid-row:3}
+  .ver .act{grid-column:2;grid-row:1 / span 3;flex-direction:column;justify-content:center}
+  .group-head{padding:14px 18px;flex-wrap:wrap}
+}
+@media (max-width:520px){
+  .ver .act{grid-column:1;grid-row:4;flex-direction:row;justify-content:flex-start}
+  .ver .act .btn{flex:1}
+}
+
+/* 说明 */
+.notes{display:grid;gap:14px;padding-bottom:90px}
+.note{
+  padding:18px 22px;border:1px solid var(--line-2);border-radius:12px;
+  font-size:12.8px;color:var(--dim);line-height:1.85;background:rgba(255,255,255,.015);
+}
+.note strong{color:var(--muted);font-weight:600}
+
+/* 页脚 */
+footer{border-top:1px solid var(--line);padding:30px 0 42px;position:relative;z-index:1}
+.foot-in{max-width:var(--max);margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--dim)}
+.foot-in nav a{color:var(--dim);text-decoration:none;margin-left:20px;transition:color .2s}
+.foot-in nav a:hover{color:var(--fg)}
+
+#toast{
+  position:fixed;left:50%;bottom:30px;transform:translate(-50%,14px);z-index:90;
+  padding:11px 18px;border-radius:10px;font-size:13px;color:#dfe4ee;
+  background:#15171e;border:1px solid rgba(255,255,255,.12);box-shadow:0 18px 44px -14px rgba(0,0,0,.9);
+  opacity:0;pointer-events:none;transition:.35s var(--ease);max-width:88vw;text-align:center;
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}
+  .js .reveal{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<div class="topglow" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="logo" href="index.html"><span class="mark">M</span> MingQue</a>
+    <nav class="nav-links">
+      <a href="index.html">介绍</a>
+      <a href="download.html" class="on">下载</a>
+      <a href="index.html#license">授权</a>
+    </nav>
+    <a class="btn primary sm" href="#office">选择版本</a>
+  </div>
+</header>
+
+<main>
+  <div class="dl-head">
+    <div class="wrap">
+      <span class="label">下载</span>
+      <h1>选择需要的版本</h1>
+      <p>两款产品各自独立，按需要下载或购买。个人版免费；Pro 版按席位一次性买断。</p>
+    </div>
+  </div>
+
+  <div class="menu">
+    <div class="wrap">
+
+      <!-- Office -->
+      <section class="group reveal" id="office">
+        <div class="group-head">
+          <div class="ico">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>
+          </div>
+          <h2>MingQue Office</h2>
+          <span class="tagline">办公软件</span>
+          <a class="go" href="index.html#products">了解产品 →</a>
+        </div>
+
+        <div class="ver">
+          <div class="n">个人版
+            <small>文档、表格、演示，功能完整</small>
+          </div>
+          <div class="price"><b class="free">免费</b>不限使用时间</div>
+          <div class="file">v1.0.0 · 86 MB<br>Windows x64</div>
+          <div class="act">
+            <!-- ↓ 替换成你的安装包地址 -->
+            <a class="btn primary" data-dl data-name="MingQue Office 个人版" href="./downloads/MingQue-Office-Setup-x64.exe" download>下载</a>
+          </div>
+        </div>
+
+        <div class="ver">
+          <div class="n">Pro 版
+            <small>团队权限管理、日志导出、技术支持</small>
+          </div>
+          <div class="price"><b>买断</b>按席位计 · 长期有效</div>
+          <div class="file">授权后提供安装包<br>Windows x64</div>
+          <div class="act">
+            <a class="btn ghost" href="mailto:sales@mingque.com?subject=MingQue Office Pro 版购买咨询">购买</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Vault -->
+      <section class="group reveal" id="vault" style="--d:.06s">
+        <div class="group-head">
+          <div class="ico">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14.5v2.5"/></svg>
+          </div>
+          <h2>MingQue Vault</h2>
+          <span class="tagline">加密软件</span>
+          <a class="go" href="index.html#products">了解产品 →</a>
+        </div>
+
+        <div class="ver">
+          <div class="n">个人版
+            <small>文件与文件夹加密、解密</small>
+          </div>
+          <div class="price"><b class="free">免费</b>不限使用时间</div>
+          <div class="file">v1.0.0 · 32 MB<br>Windows x64</div>
+          <div class="act">
+            <!-- ↓ 替换成你的安装包地址 -->
+            <a class="btn primary" data-dl data-name="MingQue Vault 个人版" href="./downloads/MingQue-Vault-Setup-x64.exe" download>下载</a>
+          </div>
+        </div>
+
+        <div class="ver">
+          <div class="n">Pro 版
+            <small>权限分发、打开记录、批量管理</small>
+          </div>
+          <div class="price"><b>买断</b>按席位计 · 长期有效</div>
+          <div class="file">授权后提供安装包<br>Windows x64</div>
+          <div class="act">
+            <a class="btn ghost" href="mailto:sales@mingque.com?subject=MingQue Vault Pro 版购买咨询">购买</a>
+          </div>
+        </div>
+      </section>
+
+      <div class="notes reveal">
+        <div class="note">
+          <strong>系统要求：</strong>Windows 10 / Windows 11（64 位）· 4 GB 内存 · 200 MB 可用空间 · 不支持 Windows 7 / 8 / 8.1 及 32 位系统。
+        </div>
+        <div class="note">
+          <strong>关于授权：</strong>两款产品分别授权，互不影响，不必一起购买。个人版永久免费；Pro 版按席位一次性买断，同一大版本内免费升级，不做年度订阅。
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <div>© <span id="year">2026</span> MingQue · 办公软件与加密软件</div>
+    <nav>
+      <a href="index.html">介绍</a>
+      <a href="index.html#license">授权</a>
+      <a href="download.html">下载</a>
+    </nav>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var nav = document.getElementById('nav');
+  function onScroll(){
+    if(window.scrollY > 8) nav.classList.add('stuck');
+    else nav.classList.remove('stuck');
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  var els = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(list){
+      list.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:.1, rootMargin:'0px 0px -6% 0px'});
+    els.forEach(function(el){ io.observe(el); });
+  } else {
+    els.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  var toastEl = document.getElementById('toast'), timer;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(timer);
+    timer = setTimeout(function(){ toastEl.classList.remove('show'); }, 3200);
+  }
+
+  /* 下载：先探一下文件在不在，避免访客点进 404 */
+  document.querySelectorAll('a[data-dl]').forEach(function(btn){
+    btn.addEventListener('click', function(ev){
+      var href = btn.getAttribute('href') || '';
+      var name = btn.getAttribute('data-name') || '安装包';
+      if(href === '#' || href.indexOf('YOUR_') === 0){
+        ev.preventDefault();
+        toast('请把「' + name + '」的链接换成安装包地址');
+        return;
+      }
+      var a = document.createElement('a');
+      a.href = href;
+      if(a.origin !== location.origin){ toast('下载即将开始…'); return; }
+
+      ev.preventDefault();
+      fetch(a.href, {method:'HEAD', cache:'no-store'})
+        .then(function(r){
+          if(r.ok){ window.location.href = a.href; toast('正在下载 ' + name + '…'); }
+          else { toast('安装包还没上传（' + a.pathname + '）'); }
+        })
+        .catch(function(){ toast('安装包还没上传（' + a.pathname + '）'); });
+    });
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* 自动检测新版本 */
+  var metaBuild = document.querySelector('meta[name="build-id"]');
+  var BUILD_ID = metaBuild ? metaBuild.getAttribute('content') : '';
+  var lastCheck = 0;
+
+  function checkUpdate(){
+    if(!BUILD_ID) return;
+    var now = Date.now();
+    if(now - lastCheck < 20000) return;
+    lastCheck = now;
+    fetch(location.pathname + '?_cb=' + now, {cache:'no-store'})
+      .then(function(r){ return r.text(); })
+      .then(function(html){
+        var m = html.match(/<meta\s+name=["']build-id["']\s+content=["']([^"']+)["']/i);
+        if(!m || m[1] === BUILD_ID) return;
+        var key = 'mq_reload_' + location.pathname + '_' + m[1];
+        if(sessionStorage.getItem(key)) return;
+        try{ sessionStorage.setItem(key, '1'); }catch(e){}
+        location.reload();
+      })
+      .catch(function(){});
+  }
+
+  window.addEventListener('pageshow', function(e){ if(e.persisted) checkUpdate(); });
+  document.addEventListener('visibilitychange', function(){
+    if(document.visibilityState === 'visible') checkUpdate();
+  });
+})();
+</script>
+</body>
+</html>

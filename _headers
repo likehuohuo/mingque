@@ -1,0 +1,11 @@
+# 静态托管平台缓存策略（Netlify / Cloudflare Pages 自动识别 _headers）
+# 作用：每次部署后，访客浏览器与 CDN 都重新校验，永远拿到最新页面
+
+/*
+  Cache-Control: no-cache, no-store, must-revalidate
+  Pragma: no-cache
+  Expires: 0
+
+# 安装包走 CDN 长缓存没关系，但用 no-cache 便于你替换同名文件后立即生效
+/downloads/*
+  Cache-Control: public, max-age=0, must-revalidate
