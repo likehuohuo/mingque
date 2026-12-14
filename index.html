@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>登录 · 欢迎回来</title>
+  <meta name="description" content="一个基础但完整的登录页面">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 背景装饰光斑 -->
+  <div class="blob blob-1" aria-hidden="true"></div>
+  <div class="blob blob-2" aria-hidden="true"></div>
+  <div class="blob blob-3" aria-hidden="true"></div>
+
+  <main class="login-wrap">
+    <section class="login-card" aria-labelledby="login-title">
+      <header class="brand">
+        <div class="logo" aria-hidden="true">✦</div>
+        <h1 id="login-title">欢迎回来</h1>
+        <p class="subtitle">登录你的账户以继续</p>
+      </header>
+
+      <form id="login-form" novalidate>
+        <!-- 账号 -->
+        <div class="field">
+          <label for="email">邮箱地址</label>
+          <div class="input-group">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 6h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Z"/>
+              <path d="m3 7 9 6 9-6"/>
+            </svg>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="you@example.com"
+              autocomplete="username"
+              autofocus
+              required
+            >
+          </div>
+          <p class="error" id="email-error" role="alert"></p>
+        </div>
+
+        <!-- 密码 -->
+        <div class="field">
+          <div class="label-row">
+            <label for="password">密码</label>
+            <a class="link" href="#" id="forgot-link">忘记密码？</a>
+          </div>
+          <div class="input-group">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="5" y="11" width="14" height="9" rx="2"/>
+              <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+            </svg>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="请输入密码"
+              autocomplete="current-password"
+              required
+            >
+            <button type="button" class="toggle-pw" id="toggle-pw" aria-label="显示密码" aria-pressed="false">
+              <svg class="eye-open" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z"/>
+                <circle cx="12" cy="12" r="2.8"/>
+              </svg>
+              <svg class="eye-closed" viewBox="0 0 24 24" aria-hidden="true" hidden>
+                <path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z"/>
+                <circle cx="12" cy="12" r="2.8"/>
+                <path d="M3 3 21 21"/>
+              </svg>
+            </button>
+          </div>
+          <p class="error" id="password-error" role="alert"></p>
+        </div>
+
+        <!-- 记住我 -->
+        <label class="remember">
+          <input type="checkbox" id="remember" name="remember">
+          <span class="checkmark" aria-hidden="true"></span>
+          <span>记住我</span>
+        </label>
+
+        <!-- 提交 -->
+        <button type="submit" class="btn-primary" id="submit-btn">
+          <span class="btn-label">登录</span>
+          <span class="spinner" aria-hidden="true" hidden></span>
+        </button>
+
+        <!-- 全局提示 -->
+        <p class="form-msg" id="form-msg" role="status" aria-live="polite"></p>
+      </form>
+
+      <footer class="card-footer">
+        <p>还没有账户？<a href="#" id="signup-link">立即注册</a></p>
+      </footer>
+    </section>
+
+    <p class="page-note">这是一个前端演示页面，不会发送任何数据。</p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
